@@ -127,7 +127,8 @@ SPEC.md, README.md, LICENSE
   Desktop. No other JDK.
 - JavaCrypt's arguments lose non-ASCII text on Windows (the JVM uses the ANSI code page): the probe
   reports `args lossy` and the runner routes those cells through `JAVACRYPT_PASSWORD` and the file
-  commands. Jasypt's non-ASCII cells are SKIP there. Both run normally on Linux CI.
+  commands. Jasypt's non-ASCII cells are SKIP there. On Linux CI both take plain arguments and
+  every one of those cells ran (2026-12-08).
 - PHP's DES needs `OPENSSL_CONF` and, on Windows, `OPENSSL_MODULES` pointing at PHP's `extras/ssl`;
   the installer sets both for PHPCrypt.
 - `PYTHONIOENCODING=utf-8` is set for PyCrypt (participants.json), else Python cannot print an emoji
@@ -140,9 +141,15 @@ SPEC.md, README.md, LICENSE
 
 ## 📊 Status
 
+Dates are UTC+7 (the reports' timestamps are UTC).
+
 | Date | Run | Result |
 |---|---|---|
+| 2026-12-08 | CI run 47924972676, Linux, `--strict` (commit `4c6b42b`) | 1470 cells: 1220 PASS, 0 FAIL, 0 SKIP, 250 EXPECTED-NO, no fallback; self-test passed |
 | 2026-12-08 | local, Windows 11 | 1470 cells: 1142 PASS, 0 FAIL, 144 SKIP (Jasypt non-ASCII on Windows), 184 EXPECTED-NO; self-test passed |
+
+Expected counts for a clean strict run with the current inputs: 1220 / 0 / 0 / 250. Any other split
+means cells were skipped or reclassified: look before recording it.
 
 Known gaps (README, "What the matrix does not cover"): default parameters only (the CLIs expose no
 iterations, salt size or key size; a `driver` participant style is proposed, not built), CLIs only,

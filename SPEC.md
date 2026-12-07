@@ -97,7 +97,11 @@ Edges found by reading GoCrypt v1.0.0's code, reachable only with a wrong passwo
 
 ## 6. The command line
 
-What the matrix talks to. Every family CLI follows `gocrypt-cli` v1.0.0:
+What the matrix talks to. The layout is `gocrypt-cli` v1.0.0's, read from its source. The matrix
+uses `encrypt`, `decrypt`, `encrypt-file` and `decrypt-file` with `-p`, `-v`, `-i`, `-o` and the
+mode flags on all six CLIs, with one `KEY=VALUE` line per file. The finer points below
+(`--no-prefix`, quote trimming, comment lines, values already encrypted, bare base64 given to
+`decrypt`) are GoCrypt's; the matrix does not exercise them on the other five.
 
 ```
 <cli> encrypt      -p <password> -v <value> [--no-prefix] [--jasypt | --jasypt-strong]
@@ -139,19 +143,28 @@ on Windows). Only its output counts.
 
 ## 7. What was run to confirm this
 
-Each line names what was run, with which versions, on which date. Participants on every line:
-GoCrypt 1.0.0, RustCrypt 1.0.0, NodeCrypt 1.0.1, PyCrypt 1.0.1, PHPCrypt 1.0.1 and JavaCrypt 1.0.0
-from their releases, and Java Jasypt 1.9.3 from Maven Central (pins in `participants.json`).
+Each line names what was run, with which versions, on which date (UTC+7; the reports' timestamps
+are UTC). Participants on every matrix line: GoCrypt 1.0.0, RustCrypt 1.0.0, NodeCrypt 1.0.1,
+PyCrypt 1.0.1, PHPCrypt 1.0.1 and JavaCrypt 1.0.0 from their releases, and Java Jasypt 1.9.3 from
+Maven Central (pins in `participants.json`).
 
-| Fact | Run | Result |
+- **Linux**: [CI run 47924972676](https://github.com/farizfadian/crypt-family-compat/actions/runs/47924972676),
+  2026-12-08, commit `4c6b42b`, `--strict`: Linux x86_64, `C.UTF-8`, Python 3.14.4, OpenJDK 25.0.5.1
+  (Temurin), Node 24.22.3, PHP 8.5.4, Go 1.26.11. The authoritative run.
+- **Windows**: by hand, 2026-12-08, Windows 11: Python 3.14.10, JDK 25.0.2 (GraalVM), Node 24.13.0,
+  PHP 8.5.12, Go 1.26.10.
+
+| Fact | Linux | Windows |
 |---|---|---|
-| All six members read each other in all three modes, both directions, with ASCII, punctuation, 200-character, non-ASCII and `0` plaintexts, under an ASCII and a non-ASCII password | matrix, 2026-12-08, Windows 11, JDK 25.0.2, Node 24.13.0, Python 3.14.10, PHP 8.5.12 | ✅ every family cell PASS (0 FAIL of 1470 cells). JavaCrypt's non-ASCII cells went through `JAVACRYPT_PASSWORD` and the file commands, because Windows passes Java arguments through the ANSI code page |
-| This includes, for the first time anywhere: JavaCrypt ↔ PHPCrypt, JavaCrypt ↔ PyCrypt and NodeCrypt with non-ASCII text, NodeCrypt ↔ PyCrypt, and all six in one run | same run | ✅ |
-| Java Jasypt 1.9.3 reads `--jasypt` values from every member and every member reads Jasypt's | same run | ✅ with the ASCII password and every plaintext Jasypt could be given; the non-ASCII cells were skipped on Windows (Jasypt has no way around the code page) |
-| Jasypt has no default mode, and its strong mode and the family's do not read each other | same run | ✅ the 54 strong-mode cells between Jasypt and the family were run, both directions, and none returned the plaintext |
-| An `ENC(...)` value does not record its mode | self-test, same day and machine | ✅ each of the 235 decryptions that pass in the writer's mode failed when the reader used another mode |
-| The golden vectors' fixed values reproduce with GoCrypt v1.0.0 | `vectors/check_fixed.py`, 2026-12-08, Go 1.26.10, Windows | ✅ 17 + 20 + 6 fixed values exactly |
-| The JavaCrypt 1.0.0 jar on Maven Central is the jar of the GitHub release | sha256 of both, 2026-12-08 | ✅ both `6e6a565c4ed996e9…` |
+| All six members read each other in all three modes, both directions, with ASCII, punctuation, 200-character, non-ASCII and `0` plaintexts, under an ASCII and a non-ASCII password | ✅ every family cell PASS (1470 cells: 1220 PASS, 0 FAIL, 0 SKIP, 250 EXPECTED-NO), all through plain arguments | ✅ every family cell PASS (0 FAIL). JavaCrypt's non-ASCII cells went through `JAVACRYPT_PASSWORD` and the file commands, because Windows passes Java arguments through the ANSI code page |
+| Java Jasypt 1.9.3 reads `--jasypt` values from every member and every member reads Jasypt's | ✅ including the non-ASCII password (Jasypt on JDK 25) and the non-ASCII plaintext | ✅ for what could be given to Jasypt; its non-ASCII cells were skipped (no way around the code page) |
+| Jasypt has no default mode, and its strong mode and the family's do not read each other | ✅ the 120 strong-mode cells between Jasypt and the family were run, both directions, and none returned the plaintext | ✅ 54 such cells, same result |
+| An `ENC(...)` value does not record its mode | ✅ self-test: each of the 242 decryptions that pass in the writer's mode failed when the reader used another mode | ✅ same, 235 decryptions |
+| The self-test's wrong password is caught | ✅ 0 PASS, 244 FAIL, exit 1 | ✅ 0 PASS, 236 FAIL, exit 1 |
+| The golden vectors' fixed values reproduce with GoCrypt v1.0.0 | ✅ 17 + 20 + 6 fixed values exactly | ✅ same |
+
+Also checked on 2026-12-08: the JavaCrypt 1.0.0 jar on Maven Central is the jar of the GitHub
+release (both sha256 `6e6a565c4ed996e9…`).
 
 Not re-run here: the November 2026 defects of PyCrypt 1.0.0 and PHPCrypt 1.0.0 (those versions are
 not participants), parameters other than the defaults (see README, "What the matrix does not

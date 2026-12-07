@@ -29,9 +29,10 @@ tests had been green the whole time, and still, as the members' own changelogs r
   12). Fixed in PyCrypt 1.0.1.
 - PHPCrypt 1.0.0 with a key size of 16 or 24 did not match GoCrypt, and it treated the string `"0"`
   as empty. Fixed in PHPCrypt 1.0.1.
-- Every library documented that its strong mode was readable by Java Jasypt. It is not, in either
-  direction; this matrix confirms that on every run (the strong-mode cells against Jasypt are run
-  and must come back unreadable).
+- GoCrypt, NodeCrypt, PyCrypt and PHPCrypt documented their strong mode as readable by Java Jasypt,
+  and their changelogs record the correction. It is not readable, in either direction; this matrix
+  confirms that on every run (the strong-mode cells against Jasypt are run and must come back
+  unreadable).
 
 A library agreeing with itself proves nothing, and a harness that cannot fail proves nothing
 either. So the matrix compares bytes, and a self-test runs it with a wrong password and with
@@ -43,17 +44,22 @@ The badge above is the authoritative result: Linux, `LANG=C.UTF-8`, every partic
 from its release. Each run writes the full table to its job summary and keeps the JSON report as an
 artifact.
 
-Runs recorded here:
+Runs recorded here. Participants in both: GoCrypt 1.0.0, RustCrypt 1.0.0, NodeCrypt 1.0.1, PyCrypt
+1.0.1, PHPCrypt 1.0.1, JavaCrypt 1.0.0 and Jasypt 1.9.3, all from their releases. Dates are UTC+7;
+the reports' timestamps are UTC.
 
-| Date | Where | Participants | Result |
-|---|---|---|---|
-| 2026-12-08 | Windows 11, Python 3.14.10, JDK 25.0.2 (GraalVM), Node 24.13.0, PHP 8.5.12 | GoCrypt 1.0.0, RustCrypt 1.0.0, NodeCrypt 1.0.1, PyCrypt 1.0.1, PHPCrypt 1.0.1, JavaCrypt 1.0.0, Jasypt 1.9.3, all from their releases | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed. |
+| Date | Where | Result |
+|---|---|---|
+| 2026-12-08 | [CI run 47924972676](https://github.com/farizfadian/crypt-family-compat/actions/runs/47924972676) (commit `4c6b42b`), `--strict`: Linux x86_64, `C.UTF-8`, Python 3.14.4, OpenJDK 25.0.5.1 (Temurin), Node 24.22.3, PHP 8.5.4 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
+| 2026-12-08 | Windows 11 by hand: Python 3.14.10, JDK 25.0.2 (GraalVM), Node 24.13.0, PHP 8.5.12 | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed |
 
 On Windows the 144 SKIPs are Jasypt cells with non-ASCII text: the JVM receives command-line
 arguments in the ANSI code page and the Jasypt CLI has no other input. JavaCrypt's arguments are
 damaged the same way (the transport probe detects it), so its non-ASCII cells went through
-`JAVACRYPT_PASSWORD` and the file commands instead. Neither is a wire-format question; Linux runs
-them all.
+`JAVACRYPT_PASSWORD` and the file commands instead. Neither is a wire-format question. In the Linux
+run every cell went through plain arguments: the 144 cells skipped on Windows gave 78 PASS and 66
+EXPECTED-NO (strong mode between Jasypt and the family), and those 144 are the only cells whose
+status differs between the two runs.
 
 ## What the matrix runs
 
@@ -165,6 +171,8 @@ each came from and how CI proves that their fixed values still reproduce with Go
 - **One runtime per run.** CI uses one version each of Python, Node, PHP and Java 25; the members'
   own CI cover their supported version ranges.
 - **Linux only in CI.** Windows was run by hand (see Results); macOS is not run here.
+- **Only the "0 FAIL" of the current versions.** The defects of PyCrypt 1.0.0 and PHPCrypt 1.0.0
+  described above were not re-run here; those versions are not participants.
 - **Jasypt only for `PBEWithMD5AndDES`** and, as an expected "no", its `PBEWITHHMACSHA256ANDAES_256`.
 
 ## Layout
