@@ -1,0 +1,211 @@
+{
+  "comment": "Participants of the compatibility matrix. Each one is installed from 'source' (python -m compat install) and called through its command line. See README.md, 'Adding a participant'. Pins checked 2026-12-08 against each release's own checksums or registry metadata.",
+  "participants": [
+    {
+      "id": "gocrypt",
+      "name": "GoCrypt",
+      "reference": true,
+      "repository": "https://github.com/farizfadian/gocrypt",
+      "cli": { "style": "family", "password_env": "GOCRYPT_PASSWORD", "version_args": ["version"] },
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "github-asset",
+          "repo": "farizfadian/gocrypt",
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "assets": {
+            "linux-x86_64": { "name": "gocrypt-cli-linux-amd64", "sha256": "d72a7e6aa130c234404019add62a1699b44cd36ed9c913e1948ae2807fdab92b" },
+            "windows-x86_64": { "name": "gocrypt-cli-windows-amd64.exe", "sha256": "5279840b6e195c93d03cecb80032bf0744854dd2010b3facebc371d7e7b3591a" },
+            "darwin-arm64": { "name": "gocrypt-cli-darwin-arm64", "sha256": "d134f01e4fdeef760c1a5b5d8a03e67bf985896a069ddcbb00729f6e8bb2ec71" }
+          },
+          "command": ["{asset}"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/gocrypt.git",
+          "ref": "v1.0.0",
+          "build": [["go", "build", "-o", "{out}/gocrypt-cli{exe}", "./cmd/gocrypt-cli"]],
+          "command": ["{out}/gocrypt-cli{exe}"]
+        }
+      }
+    },
+    {
+      "id": "rustcrypt",
+      "name": "RustCrypt",
+      "repository": "https://github.com/farizfadian/rustcrypt",
+      "cli": { "style": "family", "password_env": "RUSTCRYPT_PASSWORD", "version_args": ["--version"] },
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "github-asset",
+          "repo": "farizfadian/rustcrypt",
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "assets": {
+            "linux-x86_64": { "name": "rustcrypt-linux-amd64", "sha256": "f9800a23c2ae22fda471d3b21fae32d07e954e92aeb2a12f62368300afe14b04" },
+            "windows-x86_64": { "name": "rustcrypt-windows-amd64.exe", "sha256": "c9102e4d34943f2823dc508f010ec82b5a012c09b33f94a2244bb96b08aa76fd" },
+            "darwin-arm64": { "name": "rustcrypt-darwin-arm64", "sha256": "0c36bf31522503d4d5acd88e7934f8107d37f643e48fbd52b74a1b0c44c2ed1f" }
+          },
+          "command": ["{asset}"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/rustcrypt.git",
+          "ref": "v1.0.0",
+          "build": [["cargo", "build", "--release", "--locked", "--bin", "rustcrypt", "--target-dir", "{out}/target"]],
+          "command": ["{out}/target/release/rustcrypt{exe}"]
+        }
+      }
+    },
+    {
+      "id": "nodecrypt",
+      "name": "NodeCrypt",
+      "repository": "https://github.com/farizfadian/nodecrypt",
+      "cli": { "style": "family", "password_env": "NODECRYPT_PASSWORD", "version_args": ["version"] },
+      "env": { "NODE_OPTIONS": "--openssl-legacy-provider" },
+      "runtime": ["node", "--version"],
+      "notes": "Node 17+ needs the OpenSSL legacy provider for DES (--jasypt).",
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "npm",
+          "package": "nodecrypt-jasypt",
+          "version": "1.0.1",
+          "integrity": "sha512-MOq+bPO4DBa2oHoFHEZ15g+5KXRvfjTx0edm/1O28m6y9eHCH2bnF2t7TJy8q3oXswhQloyBQcxZnnNQUOIqOg==",
+          "command": ["node", "{out}/node_modules/nodecrypt-jasypt/dist/cli.js"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/nodecrypt.git",
+          "ref": "v1.0.1",
+          "build": [["npm", "ci", "--no-audit", "--no-fund"], ["npm", "run", "build"]],
+          "command": ["node", "{src}/dist/cli.js"]
+        }
+      }
+    },
+    {
+      "id": "pycrypt",
+      "name": "PyCrypt",
+      "repository": "https://github.com/farizfadian/pycrypt",
+      "cli": { "style": "family", "password_env": "PYCRYPT_PASSWORD", "version_args": ["--version"] },
+      "env": { "PYTHONIOENCODING": "utf-8" },
+      "runtime": ["{venv_python}", "--version"],
+      "notes": "Python writes redirected output in the locale's code page unless PYTHONIOENCODING is set; on Windows that cannot hold an emoji. Never test 1.0.0: its default mode is unreadable by every other member.",
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "pypi",
+          "package": "pycrypt-jasypt",
+          "version": "1.0.1",
+          "wheel_sha256": "e8009875c0e2724303087f15140f1915027cc12c315859f3db499148d187aea8",
+          "command": ["{venv_bin}/pycrypt{exe}"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/pycrypt.git",
+          "ref": "v1.0.1",
+          "build": [["{python}", "-m", "venv", "{out}/venv"], ["{venv_python}", "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "{src}"]],
+          "command": ["{venv_bin}/pycrypt{exe}"]
+        }
+      }
+    },
+    {
+      "id": "phpcrypt",
+      "name": "PHPCrypt",
+      "repository": "https://github.com/farizfadian/phpcrypt",
+      "cli": { "style": "family", "password_env": "PHPCRYPT_PASSWORD", "version_args": ["version"] },
+      "openssl_legacy": true,
+      "runtime": ["php", "--version"],
+      "notes": "PHP needs the OpenSSL legacy provider for DES (--jasypt); the runner writes an OPENSSL_CONF for it, and on Windows points OPENSSL_MODULES at PHP's extras/ssl.",
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "composer",
+          "package": "farizfadian/phpcrypt",
+          "version": "1.0.1",
+          "reference": "f4da4e89e5b537a28a9eae472b12558abb9bde23",
+          "command": ["php", "{out}/vendor/farizfadian/phpcrypt/bin/phpcrypt"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/phpcrypt.git",
+          "ref": "v1.0.1",
+          "build": [["composer", "install", "--no-dev", "--no-interaction", "--no-progress", "--quiet"]],
+          "command": ["php", "{src}/bin/phpcrypt"]
+        }
+      }
+    },
+    {
+      "id": "javacrypt",
+      "name": "JavaCrypt",
+      "repository": "https://github.com/farizfadian/javacrypt",
+      "cli": { "style": "family", "password_env": "JAVACRYPT_PASSWORD", "version_args": ["version"] },
+      "runtime": ["java", "-version"],
+      "notes": "On Windows the JVM receives arguments in the ANSI code page; the transport probe detects it and the runner switches to JAVACRYPT_PASSWORD and the file commands. On Linux and macOS it needs a UTF-8 locale.",
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "github-asset",
+          "repo": "farizfadian/javacrypt",
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "assets": {
+            "any": { "name": "javacrypt-1.0.0.jar", "sha256": "6e6a565c4ed996e97d7d423c9ec3e2bd874f48becd8bf7f009bc7c509ff40546" }
+          },
+          "command": ["java", "-jar", "{asset}"]
+        },
+        "central": {
+          "kind": "url",
+          "url": "https://repo1.maven.org/maven2/io/github/farizfadian/javacrypt/1.0.0/javacrypt-1.0.0.jar",
+          "label": "Maven Central io.github.farizfadian:javacrypt:1.0.0",
+          "version": "1.0.0",
+          "sha256": "6e6a565c4ed996e97d7d423c9ec3e2bd874f48becd8bf7f009bc7c509ff40546",
+          "command": ["java", "-jar", "{asset}"]
+        },
+        "git": {
+          "kind": "git",
+          "url": "https://github.com/farizfadian/javacrypt.git",
+          "ref": "v1.0.0",
+          "build": [["{mvnw}", "--batch-mode", "--quiet", "-DskipTests", "package"]],
+          "command": ["java", "-jar", "{src}/target/javacrypt-1.0.0.jar"]
+        }
+      }
+    },
+    {
+      "id": "jasypt",
+      "name": "Java Jasypt",
+      "repository": "http://www.jasypt.org",
+      "cli": {
+        "style": "jasypt-cli",
+        "encrypt_class": "org.jasypt.intf.cli.JasyptPBEStringEncryptionCLI",
+        "decrypt_class": "org.jasypt.intf.cli.JasyptPBEStringDecryptionCLI"
+      },
+      "runtime": ["java", "-version"],
+      "notes": "Outside reference, not a family member. Its CLI never writes ENC(...) and exits 0 even after an error, so only its output counts. A non-ASCII password needs JDK 25 (Java 8 to 21 throw 'Password is not ASCII').",
+      "argv_lossy": {
+        "windows": "on Windows the JVM receives command-line arguments in the ANSI code page, and the Jasypt CLI has no other way to take a password or a value"
+      },
+      "modes": {
+        "default": { "format": null, "why": "Jasypt has no AES-256-GCM mode" },
+        "jasypt": { "format": "family", "args": ["algorithm=PBEWithMD5AndDES"] },
+        "jasypt-strong": {
+          "format": "jasypt-random-iv",
+          "args": ["algorithm=PBEWITHHMACSHA256ANDAES_256", "ivGeneratorClassName=org.jasypt.iv.RandomIvGenerator"],
+          "why": "Jasypt writes salt, a random IV, then the ciphertext; the family derives the IV and writes salt then ciphertext"
+        }
+      },
+      "source": "release",
+      "sources": {
+        "release": {
+          "kind": "url",
+          "url": "https://repo1.maven.org/maven2/org/jasypt/jasypt/1.9.3/jasypt-1.9.3.jar",
+          "label": "Maven Central org.jasypt:jasypt:1.9.3",
+          "version": "1.9.3",
+          "sha256": "f481fbb8dd8ce754bfde7552af4fcbe8c5e303d53663bb3d8ce9d4338e0e55aa",
+          "command": ["java", "-Dstdout.encoding=UTF-8", "-cp", "{asset}"]
+        }
+      }
+    }
+  ]
+}

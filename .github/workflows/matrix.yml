@@ -1,0 +1,134 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Crypt family compatibility matrix
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# 1. runner  - the runner's own tests, with fake participants
+# 2. vectors - the golden vectors' fixed values reproduce with GoCrypt v1.0.0
+# 3. matrix  - every member installed from its release (sha256/integrity
+#              pinned in participants.json), the self-test (a wrong password
+#              and mismatched modes must FAIL), then the full matrix.
+#
+# Linux with a UTF-8 locale is the authoritative environment. --strict makes a
+# skipped cell, a missing participant or a transport fallback fail the job, so
+# the matrix cannot go green by not running something.
+#
+# An idea from Fariz and made with love by Claude AI
+# ═══════════════════════════════════════════════════════════════════════════════
+
+name: Matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mondays 03:17 UTC: a registry or a runtime can change under a member.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Space-separated source overrides, e.g. 'javacrypt=git@main gocrypt=git'"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  runner:
+    name: Runner tests (fake participants)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Run the tests
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -v
+
+  vectors:
+    name: Golden vectors reproduce with GoCrypt v1.0.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Regenerate and compare the fixed values
+        run: |
+          go version
+          (cd vectors/gen-vectors && go run . -set ascii -out "$RUNNER_TEMP/ascii.json")
+          (cd vectors/gen-vectors && go run . -set unicode -out "$RUNNER_TEMP/unicode.json")
+          (cd vectors/gen-keysize-vectors && go run . > "$RUNNER_TEMP/keysize.json")
+          python3 vectors/check_fixed.py vectors/gocrypt_vectors.json "$RUNNER_TEMP/ascii.json"
+          python3 vectors/check_fixed.py vectors/gocrypt_vectors_unicode.json "$RUNNER_TEMP/unicode.json"
+          python3 vectors/check_fixed.py vectors/gocrypt_keysize_vectors.json "$RUNNER_TEMP/keysize.json"
+
+  matrix:
+    name: Matrix (Linux, UTF-8)
+    needs: runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # JavaCrypt runs on Java 8+, but Jasypt needs JDK 25 for a non-ASCII
+      # password (Java 8 to 21 throw "Password is not ASCII").
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Show the runtimes
+        run: |
+          python3 --version
+          node --version
+          npm --version
+          php --version
+          php -r 'echo OPENSSL_VERSION_TEXT, PHP_EOL;'
+          composer --version
+          java -version
+          locale
+
+      - name: Install the participants
+        env:
+          SOURCES: ${{ inputs.sources }}
+        run: |
+          args=()
+          for s in $SOURCES; do args+=(--source "$s"); done
+          python3 -m compat install --strict "${args[@]}"
+
+      - name: Self-test (a wrong password and mismatched modes must FAIL)
+        run: python3 -m compat selftest --strict --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Run the matrix
+        run: >-
+          python3 -m compat run --strict
+          --summary "$GITHUB_STEP_SUMMARY"
+          --markdown results/matrix.md
+          --json results/matrix.json
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: matrix-results
+          path: results/
+          if-no-files-found: warn
+          retention-days: 90
