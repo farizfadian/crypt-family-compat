@@ -146,7 +146,10 @@ on Windows). Only its output counts.
 Each line names what was run, with which versions, on which date (UTC+7; the reports' timestamps
 are UTC). Participants on every matrix line: GoCrypt 1.0.0, RustCrypt 1.0.0, NodeCrypt 1.0.1,
 PyCrypt 1.0.1, PHPCrypt 1.0.1 and JavaCrypt 1.0.0 from their releases, and Java Jasypt 1.9.3 from
-Maven Central (pins in `participants.json`).
+Maven Central (pins in `participants.json`). The table records the 2026-12-08 runs; with
+RustCrypt 1.0.1 in place of 1.0.0, both were repeated on 2026-12-10 in the same environments
+([CI run 48402583911](https://github.com/farizfadian/crypt-family-compat/actions/runs/48402583911),
+commit `ebfa4f4`, and by hand on Windows), and every count below came out the same.
 
 - **Linux**: [CI run 47924972676](https://github.com/farizfadian/crypt-family-compat/actions/runs/47924972676),
   2026-12-08, commit `4c6b42b`, `--strict`: Linux x86_64, `C.UTF-8`, Python 3.14.4, OpenJDK 25.0.5.1
