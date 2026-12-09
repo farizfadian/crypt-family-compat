@@ -44,16 +44,18 @@ The badge above is the authoritative result: Linux, `LANG=C.UTF-8`, every partic
 from its release. Each run writes the full table to its job summary and keeps the JSON report as an
 artifact.
 
-Runs recorded here. Every participant came from its release: GoCrypt 1.0.0, NodeCrypt 1.0.1,
-PyCrypt 1.0.1, PHPCrypt 1.0.1, JavaCrypt 1.0.0, Jasypt 1.9.3, and the RustCrypt version in each
-row. Dates are UTC+7; the reports' timestamps are UTC.
+Runs recorded here, every participant from its release. NodeCrypt 1.0.1, PHPCrypt 1.0.1,
+JavaCrypt 1.0.0 and Jasypt 1.9.3 took part in all of them; the other versions are in each row. Dates
+are UTC+7; the reports' timestamps are UTC.
 
-| Date | Where | RustCrypt | Result |
+| Date | Where | GoCrypt / RustCrypt / PyCrypt | Result |
 |---|---|---|---|
-| 2026-12-10 | [CI run 48402583911](https://github.com/farizfadian/crypt-family-compat/actions/runs/48402583911) (commit `ebfa4f4`), `--strict`: Linux x86_64, `C.UTF-8`, Python 3.14.4, OpenJDK 25.0.5.1 (Temurin), Node 24.22.3, PHP 8.5.4 | 1.0.1 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
-| 2026-12-10 | Windows 11 by hand: Python 3.14.10, JDK 25.0.2 (GraalVM), Node 24.13.0, PHP 8.5.12 | 1.0.1 | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed |
-| 2026-12-08 | [CI run 47924972676](https://github.com/farizfadian/crypt-family-compat/actions/runs/47924972676) (commit `4c6b42b`), `--strict`: same Linux environment | 1.0.0 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
-| 2026-12-08 | Windows 11 by hand, same runtimes | 1.0.0 | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed |
+| 2026-12-10 | [CI run 48413764586](https://github.com/farizfadian/crypt-family-compat/actions/runs/48413764586) (commit `9b55700`), `--strict`: Linux x86_64, `C.UTF-8`, Python 3.14.4, OpenJDK 25.0.5.1 (Temurin), Node 24.22.3, PHP 8.5.4 | **1.0.1 / 1.0.1 / 1.0.2**, the current releases | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
+| 2026-12-10 | Windows 11 by hand: Python 3.14.10, JDK 25.0.2 (GraalVM), Node 24.13.0, PHP 8.5.12 | 1.0.1 / 1.0.1 / 1.0.2 | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed |
+| 2026-12-10 | [CI run 48412747357](https://github.com/farizfadian/crypt-family-compat/actions/runs/48412747357) (commit `56bc4f0`), `--strict`, same Linux environment | 1.0.0 / 1.0.1 / 1.0.2 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
+| 2026-12-10 | [CI run 48402583911](https://github.com/farizfadian/crypt-family-compat/actions/runs/48402583911) (commit `ebfa4f4`), `--strict`, same Linux environment | 1.0.0 / 1.0.1 / 1.0.1 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
+| 2026-12-08 | [CI run 47924972676](https://github.com/farizfadian/crypt-family-compat/actions/runs/47924972676) (commit `4c6b42b`), `--strict`, same Linux environment | 1.0.0 / 1.0.0 / 1.0.1 | 1470 cells: **1220 PASS, 0 FAIL, 0 SKIP**, 250 EXPECTED-NO, no transport fallback. Self-test passed |
+| 2026-12-08 | Windows 11 by hand, same runtimes | 1.0.0 / 1.0.0 / 1.0.1 | 1470 cells: 1142 PASS, **0 FAIL**, 144 SKIP, 184 EXPECTED-NO. Self-test passed |
 
 Before RustCrypt 1.0.1 was tagged, [run 48397824788](https://github.com/farizfadian/crypt-family-compat/actions/runs/48397824788)
 (dispatched with `sources: rustcrypt=git@main`) tested the commit that became the tag, `c2f9237`,

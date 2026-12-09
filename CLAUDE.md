@@ -150,6 +150,8 @@ Dates are UTC+7 (the reports' timestamps are UTC).
 
 | Date | Run | Result |
 |---|---|---|
+| 2026-12-10 | CI run 48413764586, Linux, `--strict` (commit `9b55700`): all current releases, GoCrypt 1.0.1, RustCrypt 1.0.1, NodeCrypt 1.0.1, PyCrypt 1.0.2, PHPCrypt 1.0.1, JavaCrypt 1.0.0, Jasypt 1.9.3 | 1470 cells: 1220 PASS, 0 FAIL, 0 SKIP, 250 EXPECTED-NO, no fallback; self-test passed |
+| 2026-12-10 | local, Windows 11, same pins | 1470 cells: 1142 PASS, 0 FAIL, 144 SKIP, 184 EXPECTED-NO; self-test passed |
 | 2026-12-10 | CI run 48402583911, Linux, `--strict` (commit `ebfa4f4`, RustCrypt 1.0.1) | 1470 cells: 1220 PASS, 0 FAIL, 0 SKIP, 250 EXPECTED-NO, no fallback; self-test passed |
 | 2026-12-10 | local, Windows 11 (RustCrypt 1.0.1) | 1470 cells: 1142 PASS, 0 FAIL, 144 SKIP, 184 EXPECTED-NO; self-test passed |
 | 2026-12-08 | CI run 47924972676, Linux, `--strict` (commit `4c6b42b`) | 1470 cells: 1220 PASS, 0 FAIL, 0 SKIP, 250 EXPECTED-NO, no fallback; self-test passed |
