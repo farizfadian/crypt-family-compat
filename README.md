@@ -26,7 +26,8 @@ In November 2026 the members were run against each other for the first time. Eac
 tests had been green the whole time, and still, as the members' own changelogs record:
 
 - PyCrypt 1.0.0's default mode was unreadable by every other member (a 16-byte GCM nonce instead of
-  12). Fixed in PyCrypt 1.0.1.
+  12). Fixed in PyCrypt 1.0.1. Since 2026-12-10, 1.0.0 is yanked on PyPI: pip no longer picks it
+  unless it is pinned exactly, and then it shows the reason.
 - PHPCrypt 1.0.0 with a key size of 16 or 24 did not match GoCrypt, and it treated the string `"0"`
   as empty. Fixed in PHPCrypt 1.0.1.
 - GoCrypt, NodeCrypt, PyCrypt and PHPCrypt documented their strong mode as readable by Java Jasypt,
