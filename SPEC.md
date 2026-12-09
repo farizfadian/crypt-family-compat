@@ -6,6 +6,9 @@ GoCrypt, the member is wrong.
 Checked on 2026-12-08 against GoCrypt's source at tag `v1.0.0` (`52d35d2`): `gocrypt.go`,
 `jasypt_compat.go` and `cmd/gocrypt-cli/main.go`. GoCrypt's `main` (`9a56987` that day) differs from
 `v1.0.0` in those files only in comments (`git diff v1.0.0 HEAD`, comment lines excluded, is empty).
+GoCrypt `v1.0.1` (`cba66e8`, released 2026-12-10) is the same: in `gocrypt.go` and `jasypt_compat.go`
+only comments changed, and in the CLI only the version string and the `--jasypt-strong` help text
+(`git diff v1.0.0 v1.0.1`, read 2026-12-10).
 Section 7 lists what was run to confirm the behaviour described here, with versions and dates.
 
 ## 1. Common rules

@@ -25,7 +25,10 @@ edb11114effc80c61389abc7b3b5fc39477f41d26db11daffedaa6da9ae1d98f  gocrypt_keysiz
 - `gen-keysize-vectors/` writes the third. PHPCrypt wrote it.
 
 Both compile against the published module `github.com/farizfadian/gocrypt v1.0.0`, pinned by its
-hash in `go.sum`. The `gocrypt_commit` field inside a fixture is only a label the person running the
+hash in `go.sum`. GoCrypt v1.0.1 (2026-12-10) changes no library code; on 2026-12-10 both
+generators, rebuilt against v1.0.1 in a scratch copy, reproduced every fixed value and case list
+exactly (Go 1.26.10, Windows). They stay pinned to v1.0.0, whose output the fixtures are. The
+`gocrypt_commit` field inside a fixture is only a label the person running the
 generator passed with `-commit`: `gocrypt_vectors.json` says `2599b0a`, a commit on top of the v1.0.0
 tag (`52d35d2`) that changes only CI and documentation, not Go code.
 

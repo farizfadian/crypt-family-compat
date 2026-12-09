@@ -78,7 +78,7 @@ status differs between the Linux and Windows runs.
 
 | Participant | Version | Installed from | Pin checked |
 |---|---|---|---|
-| GoCrypt (reference) | 1.0.0 | GitHub release `gocrypt-cli-<os>-<arch>` | sha256 |
+| GoCrypt (reference) | 1.0.1 | GitHub release `gocrypt-cli-<os>-<arch>` | sha256 |
 | RustCrypt | 1.0.1 | GitHub release `rustcrypt-<os>-<arch>` | sha256 |
 | NodeCrypt | 1.0.1 | npm `nodecrypt-jasypt` | tarball sha512 |
 | PyCrypt | 1.0.2 | PyPI `pycrypt-jasypt` | wheel sha256 |

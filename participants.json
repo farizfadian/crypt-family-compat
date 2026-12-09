@@ -12,19 +12,19 @@
         "release": {
           "kind": "github-asset",
           "repo": "farizfadian/gocrypt",
-          "tag": "v1.0.0",
-          "version": "1.0.0",
+          "tag": "v1.0.1",
+          "version": "1.0.1",
           "assets": {
-            "linux-x86_64": { "name": "gocrypt-cli-linux-amd64", "sha256": "d72a7e6aa130c234404019add62a1699b44cd36ed9c913e1948ae2807fdab92b" },
-            "windows-x86_64": { "name": "gocrypt-cli-windows-amd64.exe", "sha256": "5279840b6e195c93d03cecb80032bf0744854dd2010b3facebc371d7e7b3591a" },
-            "darwin-arm64": { "name": "gocrypt-cli-darwin-arm64", "sha256": "d134f01e4fdeef760c1a5b5d8a03e67bf985896a069ddcbb00729f6e8bb2ec71" }
+            "linux-x86_64": { "name": "gocrypt-cli-linux-amd64", "sha256": "b1c5cc6821c043fef6fa37dcd74540235a03255c582a687c07fbfeb09ad9f376" },
+            "windows-x86_64": { "name": "gocrypt-cli-windows-amd64.exe", "sha256": "f41648efe2dfc3c6fce36d5d6a5111e96b7d0f18435907733ecaddcbd7a45a76" },
+            "darwin-arm64": { "name": "gocrypt-cli-darwin-arm64", "sha256": "91bb20bdefc68a8162591bc72b934ab0df024e93a81659d091dfcce7faeeed34" }
           },
           "command": ["{asset}"]
         },
         "git": {
           "kind": "git",
           "url": "https://github.com/farizfadian/gocrypt.git",
-          "ref": "v1.0.0",
+          "ref": "v1.0.1",
           "build": [["go", "build", "-o", "{out}/gocrypt-cli{exe}", "./cmd/gocrypt-cli"]],
           "command": ["{out}/gocrypt-cli{exe}"]
         }
