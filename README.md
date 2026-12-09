@@ -81,7 +81,7 @@ status differs between the Linux and Windows runs.
 | GoCrypt (reference) | 1.0.0 | GitHub release `gocrypt-cli-<os>-<arch>` | sha256 |
 | RustCrypt | 1.0.1 | GitHub release `rustcrypt-<os>-<arch>` | sha256 |
 | NodeCrypt | 1.0.1 | npm `nodecrypt-jasypt` | tarball sha512 |
-| PyCrypt | 1.0.1 | PyPI `pycrypt-jasypt` | wheel sha256 |
+| PyCrypt | 1.0.2 | PyPI `pycrypt-jasypt` | wheel sha256 |
 | PHPCrypt | 1.0.1 | Packagist `farizfadian/phpcrypt` | git commit |
 | JavaCrypt | 1.0.0 | GitHub release `javacrypt-1.0.0.jar` (identical to Maven Central's) | sha256 |
 | Java Jasypt | 1.9.3 | Maven Central `org.jasypt:jasypt` | sha256 |

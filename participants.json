@@ -97,14 +97,14 @@
         "release": {
           "kind": "pypi",
           "package": "pycrypt-jasypt",
-          "version": "1.0.1",
-          "wheel_sha256": "e8009875c0e2724303087f15140f1915027cc12c315859f3db499148d187aea8",
+          "version": "1.0.2",
+          "wheel_sha256": "c2a8c7ea18bee9300a3293ffba6ad0a989e1ff2459b14c0bf6d79043636e53e2",
           "command": ["{venv_bin}/pycrypt{exe}"]
         },
         "git": {
           "kind": "git",
           "url": "https://github.com/farizfadian/pycrypt.git",
-          "ref": "v1.0.1",
+          "ref": "v1.0.2",
           "build": [["{python}", "-m", "venv", "{out}/venv"], ["{venv_python}", "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "{src}"]],
           "command": ["{venv_bin}/pycrypt{exe}"]
         }
