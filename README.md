@@ -59,6 +59,13 @@ Before RustCrypt 1.0.1 was tagged, [run 48397824788](https://github.com/farizfad
 (dispatched with `sources: rustcrypt=git@main`) tested the commit that became the tag, `c2f9237`,
 with the same result.
 
+One run failed for a reason outside the formats:
+[run 48403239346](https://github.com/farizfadian/crypt-family-compat/actions/runs/48403239346)
+(2026-12-10, commit `3520b4e`) had 7 FAIL cells. The JVM printed a warning about a locked
+`hsperfdata` file to stdout, ahead of one JavaCrypt `ENC(...)` value, and that value fed 7 cells.
+Since then every `java` command runs with `-XX:-UsePerfData` and sends the JVM's own log to
+stderr. The comparison is still exact.
+
 On Windows the 144 SKIPs are Jasypt cells with non-ASCII text: the JVM receives command-line
 arguments in the ANSI code page and the Jasypt CLI has no other input. JavaCrypt's arguments are
 damaged the same way (the transport probe detects it), so its non-ASCII cells went through

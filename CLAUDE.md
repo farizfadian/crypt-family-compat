@@ -129,6 +129,11 @@ SPEC.md, README.md, LICENSE
   reports `args lossy` and the runner routes those cells through `JAVACRYPT_PASSWORD` and the file
   commands. Jasypt's non-ASCII cells are SKIP there. On Linux CI both take plain arguments and
   every one of those cells ran (2026-12-08).
+- Every `java` command in participants.json carries `-XX:-UsePerfData -Xlog:disable
+  -Xlog:all=warning:stderr`. The JVM's unified logging writes to **stdout** by default; in CI run
+  48403239346 (2026-12-10) a JVM warning about a locked `hsperfdata` file landed in JavaCrypt's
+  output and failed 7 cells. Do not remove the flags: they move JVM messages, never the CLI's own
+  output, so the byte comparison stays exact.
 - PHP's DES needs `OPENSSL_CONF` and, on Windows, `OPENSSL_MODULES` pointing at PHP's `extras/ssl`;
   the installer sets both for PHPCrypt.
 - `PYTHONIOENCODING=utf-8` is set for PyCrypt (participants.json), else Python cannot print an emoji

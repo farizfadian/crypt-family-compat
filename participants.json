@@ -142,7 +142,7 @@
       "repository": "https://github.com/farizfadian/javacrypt",
       "cli": { "style": "family", "password_env": "JAVACRYPT_PASSWORD", "version_args": ["version"] },
       "runtime": ["java", "-version"],
-      "notes": "On Windows the JVM receives arguments in the ANSI code page; the transport probe detects it and the runner switches to JAVACRYPT_PASSWORD and the file commands. On Linux and macOS it needs a UTF-8 locale.",
+      "notes": "On Windows the JVM receives arguments in the ANSI code page; the transport probe detects it and the runner switches to JAVACRYPT_PASSWORD and the file commands. On Linux and macOS it needs a UTF-8 locale. The java flags keep the JVM's own messages off stdout, where the matrix compares bytes: -XX:-UsePerfData (no hsperfdata file; a lock collision on it printed a warning to stdout in CI run 48403239346) and unified logging sent to stderr.",
       "source": "release",
       "sources": {
         "release": {
@@ -153,7 +153,7 @@
           "assets": {
             "any": { "name": "javacrypt-1.0.0.jar", "sha256": "6e6a565c4ed996e97d7d423c9ec3e2bd874f48becd8bf7f009bc7c509ff40546" }
           },
-          "command": ["java", "-jar", "{asset}"]
+          "command": ["java", "-XX:-UsePerfData", "-Xlog:disable", "-Xlog:all=warning:stderr", "-jar", "{asset}"]
         },
         "central": {
           "kind": "url",
@@ -161,14 +161,14 @@
           "label": "Maven Central io.github.farizfadian:javacrypt:1.0.0",
           "version": "1.0.0",
           "sha256": "6e6a565c4ed996e97d7d423c9ec3e2bd874f48becd8bf7f009bc7c509ff40546",
-          "command": ["java", "-jar", "{asset}"]
+          "command": ["java", "-XX:-UsePerfData", "-Xlog:disable", "-Xlog:all=warning:stderr", "-jar", "{asset}"]
         },
         "git": {
           "kind": "git",
           "url": "https://github.com/farizfadian/javacrypt.git",
           "ref": "v1.0.0",
           "build": [["{mvnw}", "--batch-mode", "--quiet", "-DskipTests", "package"]],
-          "command": ["java", "-jar", "{src}/target/javacrypt-1.0.0.jar"]
+          "command": ["java", "-XX:-UsePerfData", "-Xlog:disable", "-Xlog:all=warning:stderr", "-jar", "{src}/target/javacrypt-1.0.0.jar"]
         }
       }
     },
@@ -182,7 +182,7 @@
         "decrypt_class": "org.jasypt.intf.cli.JasyptPBEStringDecryptionCLI"
       },
       "runtime": ["java", "-version"],
-      "notes": "Outside reference, not a family member. Its CLI never writes ENC(...) and exits 0 even after an error, so only its output counts. A non-ASCII password needs JDK 25 (Java 8 to 21 throw 'Password is not ASCII').",
+      "notes": "Outside reference, not a family member. Its CLI never writes ENC(...) and exits 0 even after an error, so only its output counts. A non-ASCII password needs JDK 25 (Java 8 to 21 throw 'Password is not ASCII'). The java flags keep the JVM's own messages off stdout, where the matrix compares bytes: -XX:-UsePerfData (no hsperfdata file; a lock collision on it printed a warning to stdout in CI run 48403239346) and unified logging sent to stderr.",
       "argv_lossy": {
         "windows": "on Windows the JVM receives command-line arguments in the ANSI code page, and the Jasypt CLI has no other way to take a password or a value"
       },
@@ -203,7 +203,7 @@
           "label": "Maven Central org.jasypt:jasypt:1.9.3",
           "version": "1.9.3",
           "sha256": "f481fbb8dd8ce754bfde7552af4fcbe8c5e303d53663bb3d8ce9d4338e0e55aa",
-          "command": ["java", "-Dstdout.encoding=UTF-8", "-cp", "{asset}"]
+          "command": ["java", "-XX:-UsePerfData", "-Xlog:disable", "-Xlog:all=warning:stderr", "-Dstdout.encoding=UTF-8", "-cp", "{asset}"]
         }
       }
     }
