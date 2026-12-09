@@ -40,19 +40,19 @@
         "release": {
           "kind": "github-asset",
           "repo": "farizfadian/rustcrypt",
-          "tag": "v1.0.0",
-          "version": "1.0.0",
+          "tag": "v1.0.1",
+          "version": "1.0.1",
           "assets": {
-            "linux-x86_64": { "name": "rustcrypt-linux-amd64", "sha256": "f9800a23c2ae22fda471d3b21fae32d07e954e92aeb2a12f62368300afe14b04" },
-            "windows-x86_64": { "name": "rustcrypt-windows-amd64.exe", "sha256": "c9102e4d34943f2823dc508f010ec82b5a012c09b33f94a2244bb96b08aa76fd" },
-            "darwin-arm64": { "name": "rustcrypt-darwin-arm64", "sha256": "0c36bf31522503d4d5acd88e7934f8107d37f643e48fbd52b74a1b0c44c2ed1f" }
+            "linux-x86_64": { "name": "rustcrypt-linux-amd64", "sha256": "8566857415f04fce372dd125aafa1ace7db1894b9e694fe814ca2b1399e53411" },
+            "windows-x86_64": { "name": "rustcrypt-windows-amd64.exe", "sha256": "488d1820da8045fab9fbb4b634e51f66a087548bb85b5f0e5dec26bba38b9d3b" },
+            "darwin-arm64": { "name": "rustcrypt-darwin-arm64", "sha256": "632223cf35e45fd2a1a1d6a3302736269ecca23943812e172c1dd639902d906e" }
           },
           "command": ["{asset}"]
         },
         "git": {
           "kind": "git",
           "url": "https://github.com/farizfadian/rustcrypt.git",
-          "ref": "v1.0.0",
+          "ref": "v1.0.1",
           "build": [["cargo", "build", "--release", "--locked", "--bin", "rustcrypt", "--target-dir", "{out}/target"]],
           "command": ["{out}/target/release/rustcrypt{exe}"]
         }
